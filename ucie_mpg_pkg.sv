@@ -12,19 +12,19 @@ package ucie_mpg_pkg;
         PROTO_RSVD       = 4'hF
     } ucie_proto_id_e;
 
-    // Multi-Protocol Enable (MPE) Operating Modes
+    // Multi-Protocol Enable (MPE) Operating Modes negotiated via Sideband
     typedef enum logic [1:0] {
-        MPE_DISABLED     = 2'b00,
-        MPE_REGULAR      = 2'b01,
-        MPE_ENHANCED     = 2'b10
+        MPE_DISABLED     = 2'b00, // Single protocol mode
+        MPE_REGULAR      = 2'b01, // Fixed time-division / identical protocol sharing
+        MPE_ENHANCED     = 2'b10  // Dynamic arbitration up to 100% BW with NOP interleaving
     } ucie_mpe_mode_e;
 
-    // 256B Latency-Optimized Flit Metadata (Passed alongside 1024-bit data beats)
-    typedef struct packed {
-        ucie_proto_id_e proto_id;
-        logic           beat_idx;     // 0: Lower 128B (Half-Flit 0), 1: Upper 128B (Half-Flit 1)
-        logic           is_nop;       // Asserted when Enhanced MPE injects idle/NOP flit
-    } ucie_latopt_meta_t;
+    // Flit Format Configuration
+    typedef enum logic [1:0] {
+        FLIT_68B         = 2'b00,
+        FLIT_256B_STD    = 2'b01,
+        FLIT_256B_LATOPT = 2'b10
+    } ucie_flit_fmt_e;
 
 endpackage
 
